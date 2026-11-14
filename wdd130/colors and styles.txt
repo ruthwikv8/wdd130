@@ -1,0 +1,21 @@
+Color Role - Color Name, Hex Code, "Purpose / Usage"
+
+Primary (Brand) - Deep Navy,#1A2A3A, "Header background, main headings (h1, h2), footer background"
+Secondary (Accent) - Electric Teal,#0E8388, "Active navigation links, CTA buttons, border highlights"
+Accent / Hover - Amber Glow,#F29C38, "Link hover states, callout badges, table header accent"
+Neutral Light,Crisp Off-White,#F8F9FA,Page body background
+Neutral Dark,Charcoal,#2B2D42, "Primary body text (p, table body, list items)"
+Surface - Pure White,#FFFFFF (Main content card background)
+
+Typography & Font Choices (Google Fonts)
+Primary / Heading Font: Poppins
+
+Purpose: Modern, clean, geometric sans-serif that makes headings stand out.
+
+Import Link: <link href="[https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap](https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap)" rel="stylesheet">
+
+Body / Paragraph Font: Inter or Open Sans
+
+Import Link: <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap)" rel="stylesheet">
+
+Fallback Stack: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif

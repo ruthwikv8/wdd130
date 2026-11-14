@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flag</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Helvetica Neue', sans-serif;
+            background-color: gray;
+        }
+
+        header {
+            background-color: #222;
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            letter-spacing: 0.05rem;
+            text-transform: uppercase;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-weight: 400;
+        }
+        main {
+            display: grid;
+            grid-template-columns: .1fr .1fr 1fr .1fr;
+            margin-top: 20px;
+        }
+        hr {
+            width: 100%;
+            grid-column: 1 / 5;
+        }
+        h2 {
+            grid-column: 2/3;
+            color: #fff;
+        }
+
+        /* ---------- Shared flag styling (extra credit) ---------- */
+        .flag {
+            height: 200px;
+            width: 300px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .flag:hover {
+            transform: translateY(-6px) scale(1.04) rotate(-1deg);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .flag {
+                transition: none;
+            }
+
+            .flag:hover {
+                transform: none;
+            }
+        }
+
+        /* ---------- Chile (given) ---------- */
+        #blue {
+            background: blue;
+            grid-column: 1 / 2;
+            display: grid;
+            align-items: center;
+            justify-items: center;
+        }
+
+        #white {
+            background: white;
+            grid-column: 2 / 4;
+        }
+
+        #red {
+            background: red;
+            grid-column: 1 / 4;
+        }
+
+        #chile {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            height: 200px;
+            width: 300px;
+        }
+
+        .star {
+            width: 70px;
+            aspect-ratio: 1;
+            background: white;
+            clip-path: polygon(50% 0, 79% 90%, 2% 35%, 98% 35%, 21% 90%);
+        }
+
+        /* ---------- Denmark: white cross, red corners ---------- */
+        #denmark {
+            display: grid;
+            grid-template-columns: 7fr 2fr 12fr;
+            grid-template-rows: 7fr 2fr 7fr;
+            background: white;
+        }
+
+        #dred1 { background: #c8102e; grid-column: 1; grid-row: 1; }
+        #dred2 { background: #c8102e; grid-column: 3; grid-row: 1; }
+        #dred3 { background: #c8102e; grid-column: 1; grid-row: 3; }
+        #dred4 { background: #c8102e; grid-column: 3; grid-row: 3; }
+
+        /* ---------- Finland: blue cross, white corners ---------- */
+        #finland {
+            display: grid;
+            grid-template-columns: 5fr 3fr 10fr;
+            grid-template-rows: 4fr 3fr 4fr;
+            background: #003580;
+        }
+
+        #fwhite1 { background: white; grid-column: 1; grid-row: 1; }
+        #fwhite2 { background: white; grid-column: 3; grid-row: 1; }
+        #fwhite3 { background: white; grid-column: 1; grid-row: 3; }
+        #fwhite4 { background: white; grid-column: 3; grid-row: 3; }
+
+        /* ---------- Benin: green hoist, yellow over red ---------- */
+        #benin {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            grid-template-rows: 1fr 1fr;
+        }
+
+        #bgreen { background: #008751; grid-column: 1; grid-row: 1 / 3; }
+        #byellow { background: #fcd116; grid-column: 2; grid-row: 1; }
+        #bred { background: #e8112d; grid-column: 2; grid-row: 2; }
+
+        /* ---------- Italy: three vertical stripes ---------- */
+        #italy {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        #igreen { background: #009246; }
+        #iwhite { background: #ffffff; }
+        #ired { background: #ce2b37; }
+
+        /* ---------- Central African Republic ---------- */
+        #car {
+            display: grid;
+            grid-template-columns: 7fr 2fr 7fr;
+            grid-template-rows: repeat(4, 1fr);
+        }
+
+        /* Four horizontal stripes span every column */
+        #car-blue, #car-white, #car-green, #car-yellow {
+            grid-column: 1 / -1;
+        }
+
+        #car-blue { background: #003082; grid-row: 1; display: grid; align-items: center; justify-items: start; padding-left: 16px; }
+        #car-white { background: #ffffff; grid-row: 2; }
+        #car-green { background: #289728; grid-row: 3; }
+        #car-yellow { background: #ffce00; grid-row: 4; }
+
+        /* Red vertical stripe sits on top, spanning all rows in the middle column */
+        #car-red { background: #d21034; grid-column: 2; grid-row: 1 / -1; }
+
+        /* Yellow star in the blue stripe, reusing the .star clip-path */
+        #car-blue .star {
+            width: 36px;
+            background: #ffce00;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Using CSS Grid to make Country Flags</h1>
+    </header>
+    <main>
+        <h2>Chile</h2>
+        <div id="chile" class="flag" role="img" aria-label="Flag of Chile: blue square with a white star, white stripe, red stripe">
+            <div id="blue">
+                <div class="star"></div>
+            </div>
+            <div id="white"></div>
+            <div id="red"></div>
+        </div>
+        <hr>
+
+        <h2>Denmark</h2>
+        <div id="denmark" class="flag" role="img" aria-label="Flag of Denmark: white Nordic cross on a red field">
+            <div id="dred1"></div>
+            <div id="dred2"></div>
+            <div id="dred3"></div>
+            <div id="dred4"></div>
+        </div>
+        <hr>
+
+        <h2>Finland</h2>
+        <div id="finland" class="flag" role="img" aria-label="Flag of Finland: blue Nordic cross on a white field">
+            <div id="fwhite1"></div>
+            <div id="fwhite2"></div>
+            <div id="fwhite3"></div>
+            <div id="fwhite4"></div>
+        </div>
+        <hr>
+
+        <h2>Benin</h2>
+        <div id="benin" class="flag" role="img" aria-label="Flag of Benin: green vertical stripe, yellow over red horizontal stripes">
+            <div id="bgreen"></div>
+            <div id="byellow"></div>
+            <div id="bred"></div>
+        </div>
+        <hr>
+
+        <h2>Italy</h2>
+        <div id="italy" class="flag" role="img" aria-label="Flag of Italy: green, white and red vertical stripes">
+            <div id="igreen"></div>
+            <div id="iwhite"></div>
+            <div id="ired"></div>
+        </div>
+        <hr>
+
+        <h2>Central African Republic</h2>
+        <div id="car" class="flag" role="img" aria-label="Flag of the Central African Republic: blue, white, green and yellow horizontal stripes, a red vertical stripe, and a yellow star">
+            <div id="car-blue">
+                <div class="star"></div>
+            </div>
+            <div id="car-white"></div>
+            <div id="car-green"></div>
+            <div id="car-yellow"></div>
+            <div id="car-red"></div>
+        </div>
+        <hr>
+    </main>
+</body>
+
+</html>
